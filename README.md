@@ -12,28 +12,6 @@ Sistema de linha de comando para cadastro e consulta de veículos em **IBM DB2**
 - `src/main.py`: menu interativo CLI.
 - `tests/test_veiculo_service.py`: testes unitários com `unittest` e `MagicMock`.
 
-## Configuração de ambiente (`.env`)
-
-1. Copie `.env.example` para `.env`: `Copy-Item .env.example .env`
-2. Preencha `DB2_DATABASE`, `DB2_HOSTNAME`, `DB2_PORT`, `DB2_PROTOCOL`, `DB2_USERNAME`, `DB2_PASSWORD` e `DB2_SCHEMA` no `.env` (ignorado pelo Git).
-
-## Base de dados
-
-Execute `sql/01_create_tables.sql` no schema `CONCESSIONARIA` da instância IBM DB2 antes de iniciar o CLI.
-
-## Testes unitários
-
-Defina `$env:PYTHONPATH = "."` e execute `python -m unittest discover -s tests -t . -v`.
-
-## Execução com IBM DB2
-
-Requer ambiente Python com suporte ao driver `ibm_db` (CLI/driver compatível com a plataforma): crie e ative `.venv`, instale `requirements.txt` e execute `python -m src.main`.
-
------------->
-
-$readme = @'
-# Concessionária DB2 (Python)
-
 Sistema de linha de comando (CLI) para cadastro e consulta de veículos utilizando **Python** e **IBM DB2**, estruturado em arquitetura em camadas com isolamento de dependências para testes unitários.
 
 ## Arquitetura e estrutura do projeto
