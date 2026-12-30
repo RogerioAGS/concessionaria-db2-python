@@ -28,3 +28,33 @@ Defina `$env:PYTHONPATH = "."` e execute `python -m unittest discover -s tests -
 ## Execução com IBM DB2
 
 Requer ambiente Python com suporte ao driver `ibm_db` (CLI/driver compatível com a plataforma): crie e ative `.venv`, instale `requirements.txt` e execute `python -m src.main`.
+
+------------>
+
+$readme = @'
+# Concessionária DB2 (Python)
+
+Sistema de linha de comando (CLI) para cadastro e consulta de veículos utilizando **Python** e **IBM DB2**, estruturado em arquitetura em camadas com isolamento de dependências para testes unitários.
+
+## Arquitetura e estrutura do projeto
+
+```text
+concessionaria-db2-python/
+├── sql/
+│   └── 01_create_tables.sql        # DDL da tabela CONCESSIONARIA.VEICULOS
+├── src/
+│   ├── config/
+│   │   └── database.py             # Leitura do .env (Db2Config) e conexão (get_db2_connection)
+│   ├── models/
+│   │   └── veiculo.py              # Entidade Veiculo e validações de domínio
+│   ├── repositories/
+│   │   └── veiculo_repository.py   # Acesso a dados via ibm_db (commit/rollback)
+│   ├── services/
+│   │   └── veiculo_service.py      # Regras de negócio e orquestração
+│   └── main.py                     # Menu interativo CLI
+├── tests/
+│   └── test_veiculo_service.py     # Testes unitários com unittest e MagicMock
+├── .env.example                    # Modelo de variáveis de ambiente
+├── .gitignore
+├── requirements.txt
+└── README.md
