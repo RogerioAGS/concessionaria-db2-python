@@ -57,6 +57,6 @@ concessionaria-db2-python/
 🛠️ Tecnologias Utilizadas
 Backend / CLI: Python, ibm_db, python-dotenv, unittest / MagicMock
 
-Banco de Dados: IBM DB2 (SQL)[
+Banco de Dados: IBM DB2 (SQL)
 
 Frontend: HTML5, CSS3, TypeScript (tsc), LocalStorage
