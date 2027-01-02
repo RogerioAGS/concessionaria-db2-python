@@ -1,0 +1,84 @@
+﻿<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Concessionária DB2 — Gestão de Veículos</title>
+  <link rel="stylesheet" href="./styles.css" />
+</head>
+<body>
+  <header class="topbar">
+    <div class="container topbar-inner">
+      <div>
+        <h1>Concessionária DB2</h1>
+        <p class="subtitle">Schema <code>CONCESSIONARIA.VEICULOS</code> • Interface Web em TypeScript</p>
+      </div>
+      <span class="badge-demo">Modo Demonstração (LocalStorage)</span>
+    </div>
+  </header>
+
+  <main class="container">
+    <section class="kpis" aria-label="Resumo do estoque">
+      <div class="kpi-card"><span class="kpi-label">Total de Veículos</span><strong id="kpi-total" class="kpi-value">0</strong></div>
+      <div class="kpi-card"><span class="kpi-label">Disponíveis</span><strong id="kpi-disponivel" class="kpi-value text-success">0</strong></div>
+      <div class="kpi-card"><span class="kpi-label">Reservados</span><strong id="kpi-reservado" class="kpi-value text-warning">0</strong></div>
+      <div class="kpi-card"><span class="kpi-label">Vendidos</span><strong id="kpi-vendido" class="kpi-value text-muted">0</strong></div>
+    </section>
+
+    <div class="layout-grid">
+      <section class="card">
+        <h2>Cadastrar Veículo</h2>
+        <div id="feedback" class="feedback hidden" role="alert"></div>
+        <form id="form-veiculo" novalidate>
+          <div class="form-row">
+            <div class="field"><label for="placa">Placa *</label><input id="placa" type="text" maxlength="8" placeholder="ABC1D23" required /></div>
+            <div class="field"><label for="ano">Ano *</label><input id="ano" type="number" min="1900" max="2030" placeholder="2025" required /></div>
+          </div>
+          <div class="field"><label for="chassi">Chassi * <small id="chassi-count">0/17</small></label><input id="chassi" type="text" maxlength="17" placeholder="9BWZZZ377VT004251" required /></div>
+          <div class="form-row">
+            <div class="field"><label for="marca">Marca *</label><input id="marca" type="text" placeholder="TOYOTA" required /></div>
+            <div class="field"><label for="modelo">Modelo *</label><input id="modelo" type="text" placeholder="COROLLA" required /></div>
+          </div>
+          <div class="form-row">
+            <div class="field"><label for="preco">Preço (R$) *</label><input id="preco" type="text" placeholder="145000,00" required /></div>
+            <div class="field">
+              <label for="status">Status *</label>
+              <select id="status">
+                <option value="DISPONIVEL">DISPONIVEL</option>
+                <option value="RESERVADO">RESERVADO</option>
+                <option value="VENDIDO">VENDIDO</option>
+              </select>
+            </div>
+          </div>
+          <button type="submit" class="btn btn-primary full-width">Cadastrar Veículo</button>
+        </form>
+      </section>
+
+      <section class="card">
+        <div class="card-header">
+          <h2>Estoque de Veículos</h2>
+          <div class="filters">
+            <input id="filtro-busca" type="text" placeholder="Buscar placa ou modelo..." />
+            <select id="filtro-marca"><option value="">Todas as marcas</option></select>
+            <select id="filtro-status">
+              <option value="">Todos os status</option>
+              <option value="DISPONIVEL">DISPONIVEL</option>
+              <option value="RESERVADO">RESERVADO</option>
+              <option value="VENDIDO">VENDIDO</option>
+            </select>
+          </div>
+        </div>
+        <div class="table-wrapper">
+          <table>
+            <thead><tr><th>Placa</th><th>Marca / Modelo</th><th>Ano</th><th>Preço</th><th>Status</th><th>Ações</th></tr></thead>
+            <tbody id="tabela-veiculos"></tbody>
+          </table>
+        </div>
+        <p id="estado-vazio" class="empty-state hidden">Nenhum veículo encontrado para os filtros atuais.</p>
+      </section>
+    </div>
+  </main>
+
+  <script type="module" src="./dist/app.js"></script>
+</body>
+</html>
